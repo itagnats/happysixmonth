@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dumpling Fortune</title>
+  <meta name="description" content="A little storybook of our six months together." />
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Quicksand:wght@400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- floating background -->
+  <div class="sky" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="moon" id="moon"></div>
+    <div class="clouds"></div>
+  </div>
+
+  <!-- steamer intro: the tag flies in, pauses, then flies out -->
+  <div class="tag-intro hidden" id="tagIntro" aria-hidden="true">
+    <img class="tag-intro-img" id="tagIntroImg" src="images/steamer-tag.png" alt="9 dumplings · 9 fortunes · 180 days of happiness" />
+  </div>
+
+  <main id="app">
+
+    <!-- ===== SCENE 1: LANDING ===== -->
+    <section class="scene landing active" id="scene-landing">
+      <span class="lantern" aria-hidden="true">🏮</span>
+      <div class="hero">
+        <div class="hero-text">
+          <h1 class="logo" id="logoText"><span class="brand-bun">🥟</span>Dumpling<br /><span>Fortune</span> <em>✨</em></h1>
+          <p class="tagline" id="tagline">
+            Every dumpling holds a piece of our story
+            Squeeze them to unlock the memories
+          </p>
+          <button class="btn primary" id="startBtn">Start Journey baby</button>
+        </div>
+        <div class="hero-art">
+          <div class="basket-stage big" id="landingBasket">
+            <p class="basket-dialog" id="basketDialog">squish me!</p>
+            <img class="basket-img" src="images/big--basket.png" alt="A bamboo steamer full of glitter dumplings" />
+            <div class="basket-dumplings" id="landingDumplings"><!-- injected --></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCENE 2: STEAMER / COLLECTION ===== -->
+    <section class="scene steamer-scene" id="scene-steamer">
+      <h2 class="steamer-title" id="steamerTitle">Baby's Steamer</h2>
+      <p class="steamer-instruction" id="steamerInstruction">Tap a dumpling to squeeze it baby</p>
+      <!-- 3x3 grid: each cell is its own little tray with one dumpling on top -->
+      <div class="tray-wrap">
+        <div class="steam-fx" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="tray-grid" id="steamerGrid"><!-- trays injected by JS --></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-label" id="progressLabel">0%</span>
+      </div>
+    </section>
+
+    <!-- ===== SCENE 3: FORTUNE REVEAL ===== -->
+    <section class="scene reveal-scene" id="scene-reveal">
+      <div class="reveal-card" id="revealCard">
+
+        <!-- header + "Fortune" label sit above the opened-dumpling picture -->
+        <h2 class="fortune-header" id="scrollTheme"></h2>
+        <span class="fortune-label" id="fortuneLabel">Fortune</span>
+
+        <!-- opened dumpling with the fortune (content) typed onto its scroll -->
+        <div class="opened-wrap" id="openedWrap">
+          <img class="opened-img" id="openedImg" src="" alt="" />
+          <div class="opened-fortune" id="openedFortune">
+            <p class="scroll-fortune" id="scrollFortune"></p>
+          </div>
+          <!-- fallback styled scroll (used when no opened image yet) -->
+          <div class="scroll fallback-scroll" id="fallbackScroll">
+            <p class="scroll-fortune" id="scrollFortuneFb"></p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== SCENE 3b: MEMORY (photo frame + bouncing dumpling) ===== -->
+    <section class="scene memory-scene" id="scene-memory">
+      <div class="memory-stage">
+        <img class="memory-photo" id="memoryPhoto" src="" alt="A memory of us" />
+        <span class="memory-dumpling" id="memoryDumpling"><img id="memoryDumplingImg" src="" alt="" /></span>
+      </div>
+      <p class="memory-caption" id="memoryCaption"></p>
+      <button class="btn small" id="memoryBackBtn">Back to steamer</button>
+    </section>
+
+    <!-- ===== SCENE 4: GOLDEN / LEGENDARY ===== -->
+    <section class="scene golden-scene" id="scene-golden">
+      <div class="golden-inner">
+        <img class="golden-dumpling golden-hero" id="goldenDumpling" src="images/golden-scene.png" alt="Golden dumpling" />
+        <h2 class="golden-title" id="goldenTitle">You found the Golden Dumpling!</h2>
+        <p class="golden-sub" id="goldenSub">Ultra-rare fortune unlocked…</p>
+        <button class="btn primary" id="openGoldenBtn">Open it baby 💛</button>
+      </div>
+
+      <div class="letter-wrap" id="letterWrap">
+        <div class="letter-col">
+          <div class="letter-scroll">
+            <h2 class="letter-heading" id="letterHeading">Legendary Fortune 👑</h2>
+            <div class="letter-body" id="letterBody"></div>
+          </div>
+          <!-- after the letter is written, a bouncing golden dumpling invites a squish
+               (sits OUTSIDE/below the paper card) -->
+          <button class="golden-squish hidden" id="toFinaleBtn">
+            <img src="images/d-amber.png" alt="Golden dumpling" />
+            <span class="golden-squish-label" id="goldenSquishLabel">squish me!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCENE 5: GOLDEN MEMORY (final scene) ===== -->
+    <section class="scene goldfinal-scene" id="scene-finale">
+      <button class="btn small replay-btn" id="replayBtn" aria-label="Replay from the start">Replay</button>
+      <div class="goldfinal-rays" aria-hidden="true"></div>
+      <div class="goldfinal-stage">
+        <img class="goldfinal-photo" id="goldfinalPhoto" src="images/memory-golden.png" alt="Our golden memory" />
+        <button class="goldfinal-dumpling" id="lastSquishBtn" aria-label="Squish the golden dumpling">
+          <img src="images/d-golden.png" alt="Golden dumpling" />
+        </button>
+        <span class="goldfinal-hint" id="goldfinalHint">squeeze for a secret spell! ✨</span>
+      </div>
+      <p class="goldfinal-msg" id="goldfinalMsg"></p>
+
+      <!-- SECRET: squish the golden dumpling 29 times to unlock the cake -->
+      <div class="cake-overlay" id="cakeOverlay" aria-hidden="true">
+        <button class="btn small replay-btn cake-replay" id="cakeReplayBtn" aria-label="Replay from the start">Replay</button>
+        <div class="cake-stage">
+          <div class="cake-flame" id="cakeFlame"><span class="flame-smoke"></span></div>
+          <img class="cake-img" src="images/cake.png" alt="A birthday cake with 29 candle" />
+        </div>
+        <div class="bdcard" id="bdcard">
+          <img class="bdcard-img" src="images/bdcard.png" alt="" />
+          <div class="bdcard-text">
+            <h3 id="cardHeading"></h3>
+            <p id="cardText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- confetti / floating hearts layer -->
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <script src="js/content.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+
