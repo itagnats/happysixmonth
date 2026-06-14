@@ -1,0 +1,10 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# dependencies / build leftovers (not needed for this static site)
+node_modules/
+package.json
+package-lock.json

@@ -487,6 +487,7 @@
   /* the birthday surprise: cake appears, song plays twice, candle blows out,
      then the birthday card flies in */
   function unlockCake() {
+    stopGoldenMusic();                  // stop the golden loop so songs don't overlap
     const overlay = $("cakeOverlay");
     const flame = $("cakeFlame");
     const card = $("bdcard");
